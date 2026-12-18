@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- One page only: all content lives in `src/routes/index.tsx` and sections are reached with hash anchors. Why: the site is a single static landing page.
+- Outside Lovable, `npm run build` makes a static site in `dist/` with `base: './'` for GitHub Pages (see `vite.config.ts`, `scripts/fix-static-paths.mjs`, `.github/workflows/deploy.yml`). Why: the page is served from `/<repository>/`.
+- Never write absolute paths such as `/images/...`; build public file URLs from `import.meta.env.BASE_URL`. Why: absolute paths break under `/<repository>/`.
+- No backend, sign-in, forms, analytics or external APIs; fonts come from npm packages, not a CDN. Why: the page must work as plain static files.
